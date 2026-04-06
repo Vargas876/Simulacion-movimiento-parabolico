@@ -1,0 +1,22 @@
+# Visual Studio .gitignore
+.vs/
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+# Temp files
+*.tmp
+*.log
+# Other
+.DS_Store
+# MSBuild
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+# NuGet Packages
+*.nupkg
+# App settings
+App.config
