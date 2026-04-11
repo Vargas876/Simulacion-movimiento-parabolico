@@ -1,0 +1,16 @@
+# Visual Studio temp files
+.vs/
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# NuGet Packages
+packages/
+
+# OS generated files
+thumbs.db
+ehthumbs.db
+Desktop.ini

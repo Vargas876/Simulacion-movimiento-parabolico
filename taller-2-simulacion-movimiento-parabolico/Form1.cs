@@ -71,23 +71,20 @@ namespace taller_2_simulacion_movimiento_parabolico
             InitializeComponent();
             this.DoubleBuffered = true;
             try {
-                this.BulletPictureBox.Image = Image.FromFile(@"C:\Users\Juan\.gemini\antigravity\brain\c4de4c99-be45-4e43-a5ae-a98cb0702b70\projectile_fireball_1775414910311.png");
-                this.Tree1PictureBox.Image = Image.FromFile(@"C:\Users\Juan\.gemini\antigravity\brain\c4de4c99-be45-4e43-a5ae-a98cb0702b70\asteroid_obstacle_1775415687518.png");
-                this.Tree2PictureBox.Image = Image.FromFile(@"C:\Users\Juan\.gemini\antigravity\brain\c4de4c99-be45-4e43-a5ae-a98cb0702b70\asteroid_obstacle_1775415687518.png");
-                this.TargetPictureBox.Image = Image.FromFile(@"C:\Users\Juan\.gemini\antigravity\brain\c4de4c99-be45-4e43-a5ae-a98cb0702b70\enemy_robot_1775415005833.png");
-                this.Slingshot1PictureBox.Image = Image.FromFile(@"C:\Users\Juan\.gemini\antigravity\brain\c4de4c99-be45-4e43-a5ae-a98cb0702b70\cannon_slingshot_1775415063068.png");
-                this.Slingshot2PictureBox.Image = Image.FromFile(@"C:\Users\Juan\.gemini\antigravity\brain\c4de4c99-be45-4e43-a5ae-a98cb0702b70\cannon_slingshot_1775415063068.png");
+                string assetsPath = System.IO.Path.Combine(Application.StartupPath, "assets");
+                this.BulletPictureBox.Image = Image.FromFile(System.IO.Path.Combine(assetsPath, "projectile.png"));
+                this.Tree1PictureBox.Image = Image.FromFile(System.IO.Path.Combine(assetsPath, "asteroid.png"));
+                this.Tree2PictureBox.Image = Image.FromFile(System.IO.Path.Combine(assetsPath, "asteroid.png"));
+                this.TargetPictureBox.Image = Image.FromFile(System.IO.Path.Combine(assetsPath, "ship.png"));
+                this.Slingshot1PictureBox.Image = Image.FromFile(System.IO.Path.Combine(assetsPath, "cannon.png"));
+                this.Slingshot2PictureBox.Image = Image.FromFile(System.IO.Path.Combine(assetsPath, "cannon.png"));
 
                 // Cargar animación GIF de explosión
-                string explosionPath = System.IO.Path.Combine(
-                    System.IO.Path.GetDirectoryName(Application.ExecutablePath),
-                    "..", "..", "..", "..", "assets", "explosion.gif");
+                string explosionPath = System.IO.Path.Combine(assetsPath, "explosion.gif");
                 if (System.IO.File.Exists(explosionPath))
-                    this.ExplosionPictureBox.Image = Image.FromFile(System.IO.Path.GetFullPath(explosionPath));
-                else
-                    // Fallback: ruta directa del proyecto
-                    this.ExplosionPictureBox.Image = Image.FromFile(
-                        @"c:\Users\Juan\Desktop\Proyectos-Simulacion-Computadores-main\Proyectos-Simulacion-Computadores-main\taller-2-simulacion-movimiento-parabolico\taller-2-simulacion-movimiento-parabolico\assets\explosion.gif");
+                {
+                    this.ExplosionPictureBox.Image = Image.FromFile(explosionPath);
+                }
 
                 this.BackgroundImageLayout = ImageLayout.Stretch;
                 
