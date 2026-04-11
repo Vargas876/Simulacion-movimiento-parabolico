@@ -148,22 +148,33 @@ namespace taller_2_simulacion_movimiento_parabolico
             // 
             // RestartButton
             // 
-            this.RestartButton.Location = new System.Drawing.Point(487, 4);
+            this.RestartButton.BackColor = System.Drawing.Color.FromArgb(180, 50, 50);
+            this.RestartButton.FlatAppearance.BorderColor = System.Drawing.Color.OrangeRed;
+            this.RestartButton.FlatAppearance.BorderSize = 1;
+            this.RestartButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.RestartButton.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
+            this.RestartButton.ForeColor = System.Drawing.Color.White;
+            this.RestartButton.Location = new System.Drawing.Point(505, 4);
             this.RestartButton.Name = "RestartButton";
-            this.RestartButton.Size = new System.Drawing.Size(64, 23);
+            this.RestartButton.Size = new System.Drawing.Size(105, 26);
             this.RestartButton.TabIndex = 12;
-            this.RestartButton.Text = "Reiniciar";
-            this.RestartButton.UseVisualStyleBackColor = true;
+            this.RestartButton.Text = "🔄 Reiniciar";
+            this.RestartButton.UseVisualStyleBackColor = false;
             this.RestartButton.Click += new System.EventHandler(this.RestartButton_Click);
             // 
             // DataButton
             // 
-            this.DataButton.BackColor = System.Drawing.Color.Gainsboro;
-            this.DataButton.Location = new System.Drawing.Point(405, 5);
+            this.DataButton.BackColor = System.Drawing.Color.FromArgb(60, 40, 120);
+            this.DataButton.FlatAppearance.BorderColor = System.Drawing.Color.MediumPurple;
+            this.DataButton.FlatAppearance.BorderSize = 1;
+            this.DataButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.DataButton.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
+            this.DataButton.ForeColor = System.Drawing.Color.White;
+            this.DataButton.Location = new System.Drawing.Point(400, 4);
             this.DataButton.Name = "DataButton";
-            this.DataButton.Size = new System.Drawing.Size(46, 23);
+            this.DataButton.Size = new System.Drawing.Size(95, 26);
             this.DataButton.TabIndex = 13;
-            this.DataButton.Text = "Datos";
+            this.DataButton.Text = "📊 Datos";
             this.DataButton.UseVisualStyleBackColor = false;
             this.DataButton.Click += new System.EventHandler(this.DataButton_Click);
             // 
@@ -466,7 +477,7 @@ namespace taller_2_simulacion_movimiento_parabolico
             this.BulletPictureBox.Image = null;
             this.BulletPictureBox.Location = new System.Drawing.Point(116, 466);
             this.BulletPictureBox.Name = "BulletPictureBox";
-            this.BulletPictureBox.Size = new System.Drawing.Size(74, 70);
+            this.BulletPictureBox.Size = new System.Drawing.Size(40, 40); // Tamaño ajustado del proyectil
             this.BulletPictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.BulletPictureBox.TabIndex = 18;
             this.BulletPictureBox.TabStop = false;
@@ -549,11 +560,10 @@ namespace taller_2_simulacion_movimiento_parabolico
             // ExplosionPictureBox
             // 
             this.ExplosionPictureBox.BackColor = System.Drawing.Color.Transparent;
-            // Imagen asignada en Form1() constructor — no en diseñador
             this.ExplosionPictureBox.Image = null;
             this.ExplosionPictureBox.Location = new System.Drawing.Point(578, 205);
             this.ExplosionPictureBox.Name = "ExplosionPictureBox";
-            this.ExplosionPictureBox.Size = new System.Drawing.Size(100, 50);
+            this.ExplosionPictureBox.Size = new System.Drawing.Size(160, 160); // Tamaño de la explosión
             this.ExplosionPictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.ExplosionPictureBox.TabIndex = 28;
             this.ExplosionPictureBox.TabStop = false;
@@ -562,11 +572,10 @@ namespace taller_2_simulacion_movimiento_parabolico
             // TargetPictureBox
             // 
             this.TargetPictureBox.BackColor = System.Drawing.Color.Transparent;
-            // Imagen asignada en Form1() constructor — no en diseñador
             this.TargetPictureBox.Image = null;
             this.TargetPictureBox.Location = new System.Drawing.Point(563, 114);
             this.TargetPictureBox.Name = "TargetPictureBox";
-            this.TargetPictureBox.Size = new System.Drawing.Size(67, 63);
+            this.TargetPictureBox.Size = new System.Drawing.Size(200, 65); // Forma horizontal 
             this.TargetPictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.TargetPictureBox.TabIndex = 29;
             this.TargetPictureBox.TabStop = false;
@@ -584,12 +593,17 @@ namespace taller_2_simulacion_movimiento_parabolico
             // 
             // HitTargetButton
             // 
-            this.HitTargetButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(192)))), ((int)(((byte)(255)))));
-            this.HitTargetButton.Location = new System.Drawing.Point(275, 5);
+            this.HitTargetButton.BackColor = System.Drawing.Color.FromArgb(150, 80, 0);
+            this.HitTargetButton.FlatAppearance.BorderColor = System.Drawing.Color.Orange;
+            this.HitTargetButton.FlatAppearance.BorderSize = 1;
+            this.HitTargetButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.HitTargetButton.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
+            this.HitTargetButton.ForeColor = System.Drawing.Color.White;
+            this.HitTargetButton.Location = new System.Drawing.Point(270, 4);
             this.HitTargetButton.Name = "HitTargetButton";
-            this.HitTargetButton.Size = new System.Drawing.Size(96, 23);
+            this.HitTargetButton.Size = new System.Drawing.Size(120, 26);
             this.HitTargetButton.TabIndex = 31;
-            this.HitTargetButton.Text = "Matar a Charlie";
+            this.HitTargetButton.Text = "🎯 Atacar Nave";
             this.HitTargetButton.UseVisualStyleBackColor = false;
             this.HitTargetButton.Click += new System.EventHandler(this.HitTargetButton_Click);
             // 
@@ -609,19 +623,25 @@ namespace taller_2_simulacion_movimiento_parabolico
             // 
             // LaunchManuallyButton
             // 
-            this.LaunchManuallyButton.Location = new System.Drawing.Point(158, 3);
+            this.LaunchManuallyButton.BackColor = System.Drawing.Color.FromArgb(20, 100, 180);
+            this.LaunchManuallyButton.FlatAppearance.BorderColor = System.Drawing.Color.DeepSkyBlue;
+            this.LaunchManuallyButton.FlatAppearance.BorderSize = 1;
+            this.LaunchManuallyButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.LaunchManuallyButton.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
+            this.LaunchManuallyButton.ForeColor = System.Drawing.Color.White;
+            this.LaunchManuallyButton.Location = new System.Drawing.Point(155, 3);
             this.LaunchManuallyButton.Name = "LaunchManuallyButton";
-            this.LaunchManuallyButton.Size = new System.Drawing.Size(83, 23);
+            this.LaunchManuallyButton.Size = new System.Drawing.Size(95, 26);
             this.LaunchManuallyButton.TabIndex = 34;
-            this.LaunchManuallyButton.Text = "Lanzar Bala";
-            this.LaunchManuallyButton.UseVisualStyleBackColor = true;
+            this.LaunchManuallyButton.Text = "🚀 Lanzar";
+            this.LaunchManuallyButton.UseVisualStyleBackColor = false;
             this.LaunchManuallyButton.Click += new System.EventHandler(this.LaunchManuallyButton_Click);
             // 
             // label1
             // 
             this.label1.AutoSize = true;
             this.label1.BackColor = System.Drawing.Color.Transparent;
-            this.label1.ForeColor = System.Drawing.SystemColors.InactiveCaptionText;
+            this.label1.ForeColor = System.Drawing.Color.Cyan;
             this.label1.Location = new System.Drawing.Point(4, 8);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(24, 13);
@@ -631,7 +651,8 @@ namespace taller_2_simulacion_movimiento_parabolico
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.ForeColor = System.Drawing.Color.Black;
+            this.label2.BackColor = System.Drawing.Color.Transparent;
+            this.label2.ForeColor = System.Drawing.Color.Cyan;
             this.label2.Location = new System.Drawing.Point(81, 8);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(24, 13);
@@ -640,15 +661,15 @@ namespace taller_2_simulacion_movimiento_parabolico
             // 
             // panel1
             // 
-            this.panel1.BackColor = System.Drawing.Color.Silver;
+            this.panel1.BackColor = System.Drawing.Color.FromArgb(12, 8, 30);
             this.panel1.Controls.Add(this.LaunchManuallyButton);
             this.panel1.Controls.Add(this.label2);
             this.panel1.Controls.Add(this.LaunchManualDXTextBox);
             this.panel1.Controls.Add(this.label1);
             this.panel1.Controls.Add(this.LaunchManualDYTextBox);
-            this.panel1.Location = new System.Drawing.Point(3, 2);
+            this.panel1.Location = new System.Drawing.Point(3, 3);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(244, 30);
+            this.panel1.Size = new System.Drawing.Size(260, 30);
             this.panel1.TabIndex = 37;
             // 
             // TargetHitPictureBox
@@ -666,14 +687,14 @@ namespace taller_2_simulacion_movimiento_parabolico
             // 
             // panel2
             // 
-            this.panel2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+            this.panel2.BackColor = System.Drawing.Color.FromArgb(12, 8, 30);
             this.panel2.Controls.Add(this.panel1);
             this.panel2.Controls.Add(this.HitTargetButton);
             this.panel2.Controls.Add(this.DataButton);
             this.panel2.Controls.Add(this.RestartButton);
-            this.panel2.Location = new System.Drawing.Point(614, 1);
+            this.panel2.Location = new System.Drawing.Point(534, 1); // X ajustado dinámicamente en Form1_Load
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(558, 34);
+            this.panel2.Size = new System.Drawing.Size(650, 34);
             this.panel2.TabIndex = 39;
             // 
             // panel3

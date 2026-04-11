@@ -302,13 +302,7 @@ namespace taller_2_simulacion_movimiento_parabolico
             // === FIX VISUAL: panel3 es el recuadro gris top-left — ocultarlo completamente ===
             this.panel3.Visible = false;
 
-            // Objetivo con forma HORIZONTAL (requisito del enunciado: "definir rango")
-            // Ancho > Alto para representar una plataforma/nave alargada como objetivo de colisión
-            if (this.TargetPictureBox != null) this.TargetPictureBox.Size = new System.Drawing.Size(200, 65);
-            if (this.ExplosionPictureBox != null) this.ExplosionPictureBox.Size = new System.Drawing.Size(160, 160);
-            if (this.BulletPictureBox != null) this.BulletPictureBox.Size = new System.Drawing.Size(40, 40); 
-
-            // --- REDISEÑO DE NIVEL PROFESIONAL ---
+            // --- Posicionamiento DINÁMICO (depende del tamaño del formulario en runtime) ---
             // Asteroide 1 (Pequeño): Barrera baja táctica
             Tree1PictureBox.Size = new Size(80, 80);
             Tree1PictureBox.Location = new Point(320, this.ClientSize.Height - 140);
@@ -317,73 +311,13 @@ namespace taller_2_simulacion_movimiento_parabolico
             Tree2PictureBox.Size = new Size(160, 160);
             Tree2PictureBox.Location = new Point(520, this.ClientSize.Height - 380);
 
-            // Asegurarnos que el suelo cubra todo el fondo
+            // Suelo cubre todo el fondo (dimensiones dinámicas)
             GroundPictureBox.Width = this.ClientSize.Width;
             GroundPictureBox.Height = 60;
             GroundPictureBox.Location = new Point(0, this.ClientSize.Height - 60);
 
-            // === FIX VISUAL: panel2 = barra de botones superior — hacerla espacial ===
-            this.panel2.BackColor = Color.FromArgb(12, 8, 30);
-            this.panel2.Size = new System.Drawing.Size(650, 34);
+            // Posición X del panel de botones (dinámica: depende del ancho del form)
             this.panel2.Location = new System.Drawing.Point(this.ClientSize.Width - 650, 0);
-
-            // === FIX VISUAL: panel1 = sub-panel con ΔX/ΔY — hacerlo transparente/espacial ===
-            this.panel1.BackColor = Color.FromArgb(12, 8, 30);
-            this.label1.ForeColor = Color.Cyan;
-            this.label2.ForeColor = Color.Cyan;
-            this.label1.BackColor = Color.Transparent;
-            this.label2.BackColor = Color.Transparent;
-
-            // === FIX BOTONES: ampliar tamaño para que el texto no se corte ===
-            this.DataButton.Size = new System.Drawing.Size(95, 26);
-            this.DataButton.Text = "📊 Datos";
-            this.DataButton.Font = new Font("Segoe UI", 8, FontStyle.Bold);
-            this.DataButton.ForeColor = Color.White;
-            this.DataButton.BackColor = Color.FromArgb(60, 40, 120);
-            this.DataButton.FlatStyle = FlatStyle.Flat;
-            this.DataButton.FlatAppearance.BorderColor = Color.MediumPurple;
-            this.DataButton.FlatAppearance.BorderSize = 1;
-
-            this.RestartButton.Size = new System.Drawing.Size(105, 26);
-            this.RestartButton.Text = "🔄 Reiniciar";
-            this.RestartButton.Font = new Font("Segoe UI", 8, FontStyle.Bold);
-            this.RestartButton.ForeColor = Color.White;
-            this.RestartButton.BackColor = Color.FromArgb(180, 50, 50);
-            this.RestartButton.FlatStyle = FlatStyle.Flat;
-            this.RestartButton.FlatAppearance.BorderColor = Color.OrangeRed;
-            this.RestartButton.FlatAppearance.BorderSize = 1;
-
-            this.HitTargetButton.Size = new System.Drawing.Size(120, 26);
-            this.HitTargetButton.Text = "🎯 Atacar Nave";
-            this.HitTargetButton.Font = new Font("Segoe UI", 8, FontStyle.Bold);
-            this.HitTargetButton.ForeColor = Color.White;
-            this.HitTargetButton.BackColor = Color.FromArgb(150, 80, 0);
-            this.HitTargetButton.FlatStyle = FlatStyle.Flat;
-            this.HitTargetButton.FlatAppearance.BorderColor = Color.Orange;
-            this.HitTargetButton.FlatAppearance.BorderSize = 1;
-
-            this.LaunchManuallyButton.Size = new System.Drawing.Size(95, 26);
-            this.LaunchManuallyButton.Text = "🚀 Lanzar";
-            this.LaunchManuallyButton.Font = new Font("Segoe UI", 8, FontStyle.Bold);
-            this.LaunchManuallyButton.ForeColor = Color.White;
-            this.LaunchManuallyButton.BackColor = Color.FromArgb(20, 100, 180);
-            this.LaunchManuallyButton.FlatStyle = FlatStyle.Flat;
-            this.LaunchManuallyButton.FlatAppearance.BorderColor = Color.DeepSkyBlue;
-            this.LaunchManuallyButton.FlatAppearance.BorderSize = 1;
-
-            // Anchar panel2 para que la derecha no corte Botones (ocupa todo el ancho de la página derecha a izquierda)
-            this.panel2.Size = new System.Drawing.Size(650, 34);
-            this.panel2.Location = new System.Drawing.Point(this.ClientSize.Width - 650, 0);
-
-            // Ajustar posición de botones en panel2 para que no se superpongan (y que el RestartButton no quede truncado al final)
-            this.panel1.Location = new System.Drawing.Point(3, 3);            // ΔX/ΔY inputs: izquierda
-            this.LaunchManuallyButton.Location = new System.Drawing.Point(155, 3); // Dentro de panel1
-            
-            // Estos caen fuera de panel1, en panel2
-            this.panel1.Size = new System.Drawing.Size(260, 30);
-            this.HitTargetButton.Location = new System.Drawing.Point(270, 4);  // Atacar nave
-            this.DataButton.Location = new System.Drawing.Point(400, 4);       // Datos
-            this.RestartButton.Location = new System.Drawing.Point(505, 4);    // Reiniciar
 
             InitStars();
 
