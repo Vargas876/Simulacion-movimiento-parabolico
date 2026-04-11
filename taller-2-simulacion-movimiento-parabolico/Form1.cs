@@ -9,7 +9,7 @@ namespace taller_2_simulacion_movimiento_parabolico
 {
     public partial class Form1 : Form
     {
-        // Posición inicial de la bala (leída del diseñador al cargar el formulario)
+        // Posición inicial de la bala 
         private Point bulletLocationReset;
 
         // Movement variables
@@ -74,10 +74,21 @@ namespace taller_2_simulacion_movimiento_parabolico
                 this.BulletPictureBox.Image = Image.FromFile(@"C:\Users\Juan\.gemini\antigravity\brain\c4de4c99-be45-4e43-a5ae-a98cb0702b70\projectile_fireball_1775414910311.png");
                 this.Tree1PictureBox.Image = Image.FromFile(@"C:\Users\Juan\.gemini\antigravity\brain\c4de4c99-be45-4e43-a5ae-a98cb0702b70\asteroid_obstacle_1775415687518.png");
                 this.Tree2PictureBox.Image = Image.FromFile(@"C:\Users\Juan\.gemini\antigravity\brain\c4de4c99-be45-4e43-a5ae-a98cb0702b70\asteroid_obstacle_1775415687518.png");
-                this.TargetPictureBox.Image = Image.FromFile(@"C:\Users\Juan\.gemini\antigravity\brain\c4de4c99-be45-4e43-a5ae-a98cb0702b70\enemy_robot_1775415005833.png"); // Cambiaremos este si sale el UFO
+                this.TargetPictureBox.Image = Image.FromFile(@"C:\Users\Juan\.gemini\antigravity\brain\c4de4c99-be45-4e43-a5ae-a98cb0702b70\enemy_robot_1775415005833.png");
                 this.Slingshot1PictureBox.Image = Image.FromFile(@"C:\Users\Juan\.gemini\antigravity\brain\c4de4c99-be45-4e43-a5ae-a98cb0702b70\cannon_slingshot_1775415063068.png");
                 this.Slingshot2PictureBox.Image = Image.FromFile(@"C:\Users\Juan\.gemini\antigravity\brain\c4de4c99-be45-4e43-a5ae-a98cb0702b70\cannon_slingshot_1775415063068.png");
-                
+
+                // Cargar animación GIF de explosión
+                string explosionPath = System.IO.Path.Combine(
+                    System.IO.Path.GetDirectoryName(Application.ExecutablePath),
+                    "..", "..", "..", "..", "assets", "explosion.gif");
+                if (System.IO.File.Exists(explosionPath))
+                    this.ExplosionPictureBox.Image = Image.FromFile(System.IO.Path.GetFullPath(explosionPath));
+                else
+                    // Fallback: ruta directa del proyecto
+                    this.ExplosionPictureBox.Image = Image.FromFile(
+                        @"c:\Users\Juan\Desktop\Proyectos-Simulacion-Computadores-main\Proyectos-Simulacion-Computadores-main\taller-2-simulacion-movimiento-parabolico\taller-2-simulacion-movimiento-parabolico\assets\explosion.gif");
+
                 this.BackgroundImageLayout = ImageLayout.Stretch;
                 
                 this.BulletPictureBox.SizeMode = PictureBoxSizeMode.Zoom;
@@ -86,6 +97,17 @@ namespace taller_2_simulacion_movimiento_parabolico
                 this.TargetPictureBox.SizeMode = PictureBoxSizeMode.Zoom;
                 this.Slingshot1PictureBox.SizeMode = PictureBoxSizeMode.Zoom;
                 this.Slingshot2PictureBox.SizeMode = PictureBoxSizeMode.Zoom;
+                this.ExplosionPictureBox.SizeMode = PictureBoxSizeMode.Zoom;
+                this.ExplosionPictureBox.BackColor = Color.Transparent;
+                this.ExplosionPictureBox.Visible = false;
+
+                if (this.ExplosionPictureBox.Parent != this)
+                {
+                    Point globalExp = this.ExplosionPictureBox.Parent.PointToScreen(this.ExplosionPictureBox.Location);
+                    this.ExplosionPictureBox.Parent.Controls.Remove(this.ExplosionPictureBox);
+                    this.Controls.Add(this.ExplosionPictureBox);
+                    this.ExplosionPictureBox.Location = this.PointToClient(globalExp);
+                }
 
                 // Transparencias para los obstáculos
                 this.Tree1PictureBox.BackColor = Color.Transparent;
@@ -95,16 +117,18 @@ namespace taller_2_simulacion_movimiento_parabolico
                 this.Slingshot1PictureBox.BackColor = Color.Transparent;
                 this.Slingshot2PictureBox.BackColor = Color.Transparent;
 
-                // Ocultar labels obsoletos del Designer para integrarlos al HUD puro
+                
                 this.ScoreLabel.Visible = false;
                 this.DeltaXYLabel.Visible = false;
-            } catch {}
+            } catch (Exception ex) { 
+                System.Diagnostics.Debug.WriteLine("Error cargando imagen: " + ex.Message);
+            }
         }
         
 
         private void Form1_Move(object sender, EventArgs e)
         {
-            // Form2 eliminado: no se crean objetos de formulario por código (restricción)
+           
         }
         private void DataButton_Click(object sender, EventArgs e)
         {
@@ -211,12 +235,6 @@ namespace taller_2_simulacion_movimiento_parabolico
         {
             foreach (Control c in controls)
             {
-                if (c is Button && c.Text.Contains("Charlie")) {
-                    c.Text = "Atacar Nave";
-                    c.Font = new Font("Segoe UI", 9, FontStyle.Bold);
-                    c.BackColor = Color.MediumPurple;
-                    c.ForeColor = Color.White;
-                }
                 if (c.Name.Contains("ScoreLabel") || c.Name.Contains("DeltaXYLabel") || c.Name.Contains("TabControl")) {
                     c.Visible = false;
                     continue;
@@ -237,7 +255,7 @@ namespace taller_2_simulacion_movimiento_parabolico
                 
                 if (c is Panel || c is GroupBox || c.Name.ToLower().Contains("panel")) {
                     if (c.Name != "AreaSpawnPanel") {
-                        c.BackColor = Color.FromArgb(10, 5, 20); // Integrarlo completamente al fondo espacial
+                        c.BackColor = Color.FromArgb(10, 5, 20); 
                         c.ForeColor = Color.White;
                     }
                 }
@@ -275,8 +293,7 @@ namespace taller_2_simulacion_movimiento_parabolico
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            // Guardar posición inicial de la bala ANTES de cualquier modificación
-            // (cumple la restricción: no se crean objetos/controles por código)
+            
             bulletLocationReset = BulletPictureBox.Location;
 
             this.Text = "Simulador Movimiento Parabólico - Defensa Espacial";
@@ -284,7 +301,7 @@ namespace taller_2_simulacion_movimiento_parabolico
             this.BackgroundImage = null;
             this.GroundPictureBox.BackColor = Color.FromArgb(20, 20, 50);
 
-            // La bala se dibuja procedimentalmente en OnPaint — limpiar imagen
+           
             BulletPictureBox.Image = null;
             
             // Procesar todos los controles para estilo espacial
@@ -299,10 +316,9 @@ namespace taller_2_simulacion_movimiento_parabolico
             if (this.ExplosionPictureBox != null) MakeTransparent(this.ExplosionPictureBox);
             if (this.TargetHitPictureBox != null) MakeTransparent(this.TargetHitPictureBox);
 
-            // === FIX VISUAL: panel3 es el recuadro gris top-left — ocultarlo completamente ===
+          
             this.panel3.Visible = false;
 
-            // --- Posicionamiento DINÁMICO (depende del tamaño del formulario en runtime) ---
             // Asteroide 1 (Pequeño): Barrera baja táctica
             Tree1PictureBox.Size = new Size(80, 80);
             Tree1PictureBox.Location = new Point(320, this.ClientSize.Height - 140);
@@ -311,18 +327,15 @@ namespace taller_2_simulacion_movimiento_parabolico
             Tree2PictureBox.Size = new Size(160, 160);
             Tree2PictureBox.Location = new Point(520, this.ClientSize.Height - 380);
 
-            // Suelo cubre todo el fondo (dimensiones dinámicas)
             GroundPictureBox.Width = this.ClientSize.Width;
             GroundPictureBox.Height = 60;
             GroundPictureBox.Location = new Point(0, this.ClientSize.Height - 60);
 
-            // Posición X del panel de botones (dinámica: depende del ancho del form)
+            // Posición X del panel de botones
             this.panel2.Location = new System.Drawing.Point(this.ClientSize.Width - 650, 0);
 
             InitStars();
 
-            // Las posiciones y tamaños de los controles se usan directamente del diseñador
-            // sin crear Form2 por código (restricción académica cumplida)
             initialBulletX = bulletLocationReset.X;
             initialBulletY = bulletLocationReset.Y;
             timer1.Interval = 1;
@@ -338,22 +351,23 @@ namespace taller_2_simulacion_movimiento_parabolico
 
         private void SpawnTargetRandomly()
         {
-            if (TargetPictureBox != null && AreaSpawnPanel != null)
-            {
-                int maxX = AreaSpawnPanel.Width - TargetPictureBox.Width;
-                int maxY = AreaSpawnPanel.Height - TargetPictureBox.Height;
+            if (TargetPictureBox == null || AreaSpawnPanel == null) return;
 
-                if (maxX > 0 && maxY > 0)
-                {
-                    int randomX = random.Next(0, maxX);
-                    int randomY = random.Next(0, maxY);
+            int maxX = AreaSpawnPanel.Width - TargetPictureBox.Width;
+            int maxY = AreaSpawnPanel.Height - TargetPictureBox.Height;
 
-                    TargetPictureBox.Location = new Point(
-                        AreaSpawnPanel.Location.X + randomX,
-                        AreaSpawnPanel.Location.Y + randomY
-                    );
-                }
-            }
+            if (maxX <= 0 || maxY <= 0) return;
+
+            int randomX = random.Next(0, maxX);
+            int randomY = random.Next(0, maxY);
+
+            // TargetPictureBox es hijo DIRECTO del form (ver Designer, línea Controls.Add(TargetPictureBox))
+            TargetPictureBox.Location = new Point(
+                AreaSpawnPanel.Location.X + randomX,
+                AreaSpawnPanel.Location.Y + randomY
+            );
+            TargetPictureBox.Visible = true;
+            TargetPictureBox.BringToFront();
         }
         private void RubyPictureBox_MouseDown(object sender, MouseEventArgs e)
         {
@@ -472,9 +486,10 @@ namespace taller_2_simulacion_movimiento_parabolico
                 return;
             }
 
-            // --- Colisión con el TARGET (nave enemiga) con hitbox refinado ---
-            Rectangle targetHitbox = GetSafeBounds(TargetPictureBox.Bounds, 25); // Reducir 25px por lado
-            Rectangle bulletHitbox = GetSafeBounds(BulletPictureBox.Bounds, 5);  // Reducir 5px por lado
+            // --- Colisión con el TARGET (nave enemiga) ---
+           
+            Rectangle targetHitbox = GetTargetHitbox(TargetPictureBox.Bounds);
+            Rectangle bulletHitbox = GetSafeBounds(BulletPictureBox.Bounds, 15); // Core central de 10x10
 
             if (bulletHitbox.IntersectsWith(targetHitbox) && !targetHit)
             {
@@ -493,7 +508,7 @@ namespace taller_2_simulacion_movimiento_parabolico
                 totalTime += t;
                 t = 0;
                 bounceCount++;
-                score++; // INCREMENTAR NAVES DESTRUIDAS
+                score++; 
                 
                 // Animación de impacto
                 if (ExplosionPictureBox != null) StartExplosion();
@@ -503,7 +518,7 @@ namespace taller_2_simulacion_movimiento_parabolico
             // --- Colisión con obstáculos/suelo ---
             if (CheckCollision(BulletPictureBox.Bounds))
             {
-                // La rúbrica pide: rebote en objetivo + 1 rebote más (total 2)
+                
                 if (targetHit && bounceCount >= 2)
                 {
                     timer1.Stop();
@@ -536,8 +551,8 @@ namespace taller_2_simulacion_movimiento_parabolico
             // Asteroide 1 (80x80 -> Radio ~30)
             if (IsDistanceCollision(bulletCenter, GetCenter(Tree1PictureBox), bulletRadius + 30)) return true;
 
-            // Asteroide 2 (160x160 -> Radio ~65)
-            if (IsDistanceCollision(bulletCenter, GetCenter(Tree2PictureBox), bulletRadius + 65)) return true;
+            // Asteroide 2 (160x160 -> radio visual ~60px, con 55px de tolerancia para colisión)
+            if (IsDistanceCollision(bulletCenter, GetCenter(Tree2PictureBox), bulletRadius + 55)) return true;
 
             // Suelo y Grid siguen siendo rectangulares
             Rectangle b = GetSafeBounds(bullet, 2);
@@ -562,6 +577,15 @@ namespace taller_2_simulacion_movimiento_parabolico
         {
             Rectangle safe = rect;
             safe.Inflate(-padding, -padding);
+            return safe;
+        }
+
+        // Método específico para el Target porque su imagen 200x65 es casi todo transparencia
+        private Rectangle GetTargetHitbox(Rectangle bounds)
+        {
+            Rectangle safe = bounds;
+            // Reducción extrema para ignorar el 80% de los bordes transparentes
+            safe.Inflate(-80, -20); 
             return safe;
         }
         private void HandleBounce(Rectangle bullet, ref int initialBulletX, ref int initialBulletY, ref double velocityX, ref double velocityY, bool isSimulating = false)
@@ -618,7 +642,7 @@ namespace taller_2_simulacion_movimiento_parabolico
 
             if (IsDistanceCollision(bulletCenter, GetCenter(Tree1PictureBox), bulletRadius + 30))
                 return GetCollisionSide(bullet, GetSafeBounds(Tree1PictureBox.Bounds, 10));
-            if (IsDistanceCollision(bulletCenter, GetCenter(Tree2PictureBox), bulletRadius + 65))
+            if (IsDistanceCollision(bulletCenter, GetCenter(Tree2PictureBox), bulletRadius + 55))
                 return GetCollisionSide(bullet, GetSafeBounds(Tree2PictureBox.Bounds, 15));
             
             Rectangle b = GetSafeBounds(bullet, 2);
@@ -626,8 +650,7 @@ namespace taller_2_simulacion_movimiento_parabolico
                 return GetCollisionSide(b, GetSafeBounds(GroundPictureBox.Bounds, 0));
             if (b.IntersectsWith(GetSafeBounds(GridPictureBox.Bounds, 0)))
                 return GetCollisionSide(b, GetSafeBounds(GridPictureBox.Bounds, 10));
-            if (b.IntersectsWith(GetSafeBounds(TargetPictureBox.Bounds, 25)))
-                return GetCollisionSide(b, GetSafeBounds(TargetPictureBox.Bounds, 25));
+            // Nota: TargetPictureBox NO va aquí — tiene su propia detección en timer1_Tick
 
             return "screen_edge";
         }
@@ -803,7 +826,7 @@ namespace taller_2_simulacion_movimiento_parabolico
             base.OnPaint(e);
             e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
 
-            // Dibujar las estrellas futuristas en el fondo
+          
             if (stars.Count > 0)
             {
                 foreach (var star in stars)
@@ -830,11 +853,11 @@ namespace taller_2_simulacion_movimiento_parabolico
                     savedTrajectoryPen.Color = Color.FromArgb(alpha, Color.LawnGreen);
                     e.Graphics.DrawLine(savedTrajectoryPen, displayedTrajectory[i], displayedTrajectory[i + 1]);
                 }
-            } // <- cierre del if showingSavedTrajectory
+            } 
 
             // Dibujar proyectil energético - CIRCULAR PERFECTO sin importar BulletPictureBox
             if (BulletPictureBox.Visible) {
-                // Hacer un cuadrado perfecto basado en el ancho
+             
                 int size = 16;
                 int centerX = BulletPictureBox.Bounds.X + (BulletPictureBox.Width / 2);
                 int centerY = BulletPictureBox.Bounds.Y + (BulletPictureBox.Height / 2);
@@ -960,27 +983,38 @@ namespace taller_2_simulacion_movimiento_parabolico
         private void StartExplosion()
         {
             if (isExploding) return;
-            timer1.Stop(); 
+            timer1.Stop();
 
             BulletPictureBox.Visible = false;
             TargetPictureBox.Visible = false;
 
+            // Asegurar que ExplosionPictureBox sea hijo directo del form (mismo espacio de coords que TargetPictureBox)
+            if (ExplosionPictureBox.Parent != this)
+            {
+                Point gp = ExplosionPictureBox.Parent.PointToScreen(ExplosionPictureBox.Location);
+                ExplosionPictureBox.Parent.Controls.Remove(ExplosionPictureBox);
+                this.Controls.Add(ExplosionPictureBox);
+                ExplosionPictureBox.Location = this.PointToClient(gp);
+            }
+
+            // Centrar la explosión exactamente sobre la nave (ahora ambos en coords del form)
             Point explosionCenter = new Point(
                 TargetPictureBox.Location.X + TargetPictureBox.Width / 2 - ExplosionPictureBox.Width / 2,
                 TargetPictureBox.Location.Y + TargetPictureBox.Height / 2 - ExplosionPictureBox.Height / 2
             );
             ExplosionPictureBox.Location = explosionCenter;
 
+            var img = ExplosionPictureBox.Image;
+            ExplosionPictureBox.Image = null;
+            ExplosionPictureBox.Image = img;
+
+            ExplosionPictureBox.BringToFront();
             ExplosionPictureBox.Visible = true;
             isExploding = true;
             explosionFrameCount = 0;
 
-            // Nota: Ya no se muestra TargetHitPictureBox (Charlie)
-
             if (!timer2.Enabled)
-            {
                 timer2.Start();
-            }
 
             ScoreLabel.Text = $"Puntuación: {++score}";
             SaveFlightData();
@@ -1021,7 +1055,7 @@ namespace taller_2_simulacion_movimiento_parabolico
             {
                 if (InfoDataGridView.SelectedRows.Count == 0 && !showingSavedTrajectory)
                 {
-                    MessageBox.Show("Por favor, seleccione primero un lanzamiento en la tabla de datos para ver las gráficas.",
+                    MessageBox.Show("Seleccione primero un lanzamiento en la tabla de datos para ver las gráficas.",
                                   "Selección Requerida",
                                   MessageBoxButtons.OK,
                                   MessageBoxIcon.Information);
@@ -1226,8 +1260,8 @@ namespace taller_2_simulacion_movimiento_parabolico
 
                 currentBounds.Location = new Point(currentPosition.X, currentPosition.Y);
                 
-                Rectangle simBulletHitbox = GetSafeBounds(currentBounds, 5);
-                Rectangle simTargetHitbox = GetSafeBounds(targetBounds, 25);
+                Rectangle simBulletHitbox = GetSafeBounds(currentBounds, 15);
+                Rectangle simTargetHitbox = GetTargetHitbox(targetBounds);
 
                 if (simBulletHitbox.IntersectsWith(simTargetHitbox))
                 {
@@ -1311,7 +1345,7 @@ namespace taller_2_simulacion_movimiento_parabolico
             bounceCount = 0;
             bouncingLeft = false;
             targetHit = false;
-            coefficientOfRestitution = 0.6; // Reducción del 40% (Rúbrica: punto 3)
+            coefficientOfRestitution = 0.6; 
 
             bounceTimes.Clear();
 

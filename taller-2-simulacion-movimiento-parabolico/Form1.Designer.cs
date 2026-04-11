@@ -23,8 +23,6 @@ namespace taller_2_simulacion_movimiento_parabolico
         #region Código generado por el Diseñador de Windows Forms
 
         /// <summary>
-        /// Método necesario para admitir el Diseñador. No se puede modificar
-        /// el contenido de este método con el editor de código.
         /// </summary>
         private void InitializeComponent()
         {
@@ -473,7 +471,6 @@ namespace taller_2_simulacion_movimiento_parabolico
             // BulletPictureBox
             // 
             this.BulletPictureBox.BackColor = System.Drawing.Color.Transparent;
-            // Imagen asignada en Form1() constructor — no en diseñador
             this.BulletPictureBox.Image = null;
             this.BulletPictureBox.Location = new System.Drawing.Point(116, 466);
             this.BulletPictureBox.Name = "BulletPictureBox";
@@ -488,7 +485,6 @@ namespace taller_2_simulacion_movimiento_parabolico
             // Slingshot1PictureBox
             // 
             this.Slingshot1PictureBox.BackColor = System.Drawing.Color.Transparent;
-            // Imagen asignada en Form1() constructor — no en diseñador
             this.Slingshot1PictureBox.Image = null;
             this.Slingshot1PictureBox.Location = new System.Drawing.Point(90, 409);
             this.Slingshot1PictureBox.Name = "Slingshot1PictureBox";
@@ -500,7 +496,6 @@ namespace taller_2_simulacion_movimiento_parabolico
             // Tree2PictureBox
             // 
             this.Tree2PictureBox.BackColor = System.Drawing.Color.Transparent;
-            // Imagen asignada en Form1() constructor — no en diseñador
             this.Tree2PictureBox.Image = null;
             this.Tree2PictureBox.Location = new System.Drawing.Point(552, 303);
             this.Tree2PictureBox.Name = "Tree2PictureBox";
@@ -512,7 +507,6 @@ namespace taller_2_simulacion_movimiento_parabolico
             // Tree1PictureBox
             // 
             this.Tree1PictureBox.BackColor = System.Drawing.Color.Transparent;
-            // Imagen asignada en Form1() constructor — no en diseñador
             this.Tree1PictureBox.Image = null;
             this.Tree1PictureBox.Location = new System.Drawing.Point(424, 466);
             this.Tree1PictureBox.Name = "Tree1PictureBox";
@@ -524,7 +518,6 @@ namespace taller_2_simulacion_movimiento_parabolico
             // Slingshot2PictureBox
             // 
             this.Slingshot2PictureBox.BackColor = System.Drawing.Color.Transparent;
-            // Imagen asignada en Form1() constructor — no en diseñador
             this.Slingshot2PictureBox.Image = null;
             this.Slingshot2PictureBox.Location = new System.Drawing.Point(90, 409);
             this.Slingshot2PictureBox.Name = "Slingshot2PictureBox";
@@ -675,7 +668,6 @@ namespace taller_2_simulacion_movimiento_parabolico
             // TargetHitPictureBox
             // 
             this.TargetHitPictureBox.BackColor = System.Drawing.Color.Transparent;
-            // Imagen asignada en Form1() constructor — no en diseñador
             this.TargetHitPictureBox.Image = null;
             this.TargetHitPictureBox.Location = new System.Drawing.Point(490, 114);
             this.TargetHitPictureBox.Name = "TargetHitPictureBox";
@@ -692,7 +684,7 @@ namespace taller_2_simulacion_movimiento_parabolico
             this.panel2.Controls.Add(this.HitTargetButton);
             this.panel2.Controls.Add(this.DataButton);
             this.panel2.Controls.Add(this.RestartButton);
-            this.panel2.Location = new System.Drawing.Point(534, 1); // X ajustado dinámicamente en Form1_Load
+            this.panel2.Location = new System.Drawing.Point(534, 1); 
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(650, 34);
             this.panel2.TabIndex = 39;
@@ -801,7 +793,7 @@ namespace taller_2_simulacion_movimiento_parabolico
             this.Name = "Form1";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Simulador Movimiento Parabólico";
-            this.TransparencyKey = System.Drawing.Color.Empty; // Sin color de transparencia para evitar agujeros visuales
+            this.TransparencyKey = System.Drawing.Color.Empty; 
             this.Load += new System.EventHandler(this.Form1_Load);
             this.Move += new System.EventHandler(this.Form1_Move);
             this.InfoTabControl.ResumeLayout(false);
