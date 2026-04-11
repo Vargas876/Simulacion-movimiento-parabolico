@@ -604,7 +604,11 @@ namespace taller_2_simulacion_movimiento_parabolico
                 bounceTimes.Add(currentTime);
                 trajectoryX0 = 0;
                 trajectoryY0 = 0;
-                HandleBounce(BulletPictureBox.Bounds, ref initialBulletX, ref initialBulletY, ref velocityX, ref velocityY, false);
+                double impactVX = velocityX;
+                double impactVY = velocityY - gravity * t;
+                HandleBounce(BulletPictureBox.Bounds, ref initialBulletX, ref initialBulletY, ref impactVX, ref impactVY, false);
+                velocityX = impactVX;
+                velocityY = impactVY;
             }
 
             t += 0.1;
@@ -657,21 +661,27 @@ namespace taller_2_simulacion_movimiento_parabolico
                     initialBulletX = bullet.X - 4;
                     initialBulletY = bullet.Y;
                     velocityX = Math.Abs(velocityX) * -coefficientOfRestitution;
-                    velocityY = Math.Abs(velocityY) * -coefficientOfRestitution;
+                    velocityY = velocityY;
                     bouncingLeft = true;
                     break;
                 case "right":
                     initialBulletX = bullet.X + 4;
                     initialBulletY = bullet.Y;
                     velocityX = Math.Abs(velocityX) * coefficientOfRestitution;
-                    velocityY = Math.Abs(velocityY) * -coefficientOfRestitution;
+                    velocityY = velocityY;
                     bouncingLeft = false;
                     break;
                 case "top":
                     initialBulletX = bullet.X;
                     initialBulletY = bullet.Y - 4;
-                    velocityX = (bouncingLeft) ? Math.Abs(velocityX) * -coefficientOfRestitution : Math.Abs(velocityX) * coefficientOfRestitution;
-                    velocityY = Math.Abs(velocityX) * coefficientOfRestitution;
+                    velocityX = velocityX * coefficientOfRestitution;
+                    velocityY = Math.Abs(velocityY) * coefficientOfRestitution;
+                    break;
+                case "bottom":
+                    initialBulletX = bullet.X;
+                    initialBulletY = bullet.Y + 4;
+                    velocityX = velocityX * coefficientOfRestitution;
+                    velocityY = Math.Abs(velocityY) * -coefficientOfRestitution;
                     break;
             }
 
@@ -873,10 +883,6 @@ namespace taller_2_simulacion_movimiento_parabolico
             );
 
             currentLaunchNumber++;
-            ResetLaunchVariables();
-            ClearDataLists();
-            totalTime = 0;
-            t = 0;
         }
         protected override void OnPaint(PaintEventArgs e)
         {
@@ -1262,6 +1268,7 @@ namespace taller_2_simulacion_movimiento_parabolico
                 currentBounceData.Clear();
                 bounceTimes.Clear();
                 trajectoryPoints.Clear();
+                ResetLaunchVariables();
                 ClearDataLists();
 
                 DeltaXYLabel.Text = $"ΔX: {deltaX} px, ΔY: {deltaY} px";
@@ -1335,8 +1342,12 @@ namespace taller_2_simulacion_movimiento_parabolico
 
                     simTrajectoryX0 = 0;
                     simTrajectoryY0 = 0;
+                    double impactVX = simVelocityX;
+                    double impactVY = simVelocityY - gravity * simT;
+                    HandleBounce(currentBounds, ref simInitialBulletX, ref simInitialBulletY, ref impactVX, ref impactVY, true);
+                    simVelocityX = impactVX;
+                    simVelocityY = impactVY;
                     simT = 0;
-                    HandleBounce(currentBounds, ref simInitialBulletX, ref simInitialBulletY, ref simVelocityX, ref simVelocityY, true);
 
                 }
 
