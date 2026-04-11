@@ -9,7 +9,8 @@ namespace taller_2_simulacion_movimiento_parabolico
 {
     public partial class Form1 : Form
     {
-        private Form2 backForm;
+        // Posición inicial de la bala (leída del diseñador al cargar el formulario)
+        private Point bulletLocationReset;
 
         // Movement variables
         int startMouseX, startMouseY;
@@ -103,10 +104,7 @@ namespace taller_2_simulacion_movimiento_parabolico
 
         private void Form1_Move(object sender, EventArgs e)
         {
-            if (backForm != null)
-            {
-                backForm.Location = this.Location;
-            }
+            // Form2 eliminado: no se crean objetos de formulario por código (restricción)
         }
         private void DataButton_Click(object sender, EventArgs e)
         {
@@ -164,9 +162,9 @@ namespace taller_2_simulacion_movimiento_parabolico
         {
 
             BulletPictureBox.Visible = true;
-            BulletPictureBox.Location = backForm.BulletLocation;
-            initialBulletX = backForm.BulletLocation.X;
-            initialBulletY = backForm.BulletLocation.Y;
+            BulletPictureBox.Location = bulletLocationReset;
+            initialBulletX = bulletLocationReset.X;
+            initialBulletY = bulletLocationReset.Y;
 
             deltaX = dx;
             deltaY = dy;
@@ -277,6 +275,10 @@ namespace taller_2_simulacion_movimiento_parabolico
 
         private void Form1_Load(object sender, EventArgs e)
         {
+            // Guardar posición inicial de la bala ANTES de cualquier modificación
+            // (cumple la restricción: no se crean objetos/controles por código)
+            bulletLocationReset = BulletPictureBox.Location;
+
             this.Text = "Simulador Movimiento Parabólico - Defensa Espacial";
             this.BackColor = Color.FromArgb(8, 4, 18);
             this.BackgroundImage = null;
@@ -300,8 +302,9 @@ namespace taller_2_simulacion_movimiento_parabolico
             // === FIX VISUAL: panel3 es el recuadro gris top-left — ocultarlo completamente ===
             this.panel3.Visible = false;
 
-            // Aumentar tamaño de nave enemiga y explosión
-            if (this.TargetPictureBox != null) this.TargetPictureBox.Size = new System.Drawing.Size(120, 120);
+            // Objetivo con forma HORIZONTAL (requisito del enunciado: "definir rango")
+            // Ancho > Alto para representar una plataforma/nave alargada como objetivo de colisión
+            if (this.TargetPictureBox != null) this.TargetPictureBox.Size = new System.Drawing.Size(200, 65);
             if (this.ExplosionPictureBox != null) this.ExplosionPictureBox.Size = new System.Drawing.Size(160, 160);
             if (this.BulletPictureBox != null) this.BulletPictureBox.Size = new System.Drawing.Size(40, 40); 
 
@@ -384,33 +387,10 @@ namespace taller_2_simulacion_movimiento_parabolico
 
             InitStars();
 
-            backForm = new Form2()
-            {
-                StartPosition = FormStartPosition.Manual,
-                Size = this.Size,
-                Location = this.Location,
-                ShowInTaskbar = false
-            };
-            backForm.Show();
-            this.BringToFront();
-            AreaSpawnPanel.Location = backForm.AreaSpawnLocation;
-            BulletPictureBox.Location = backForm.BulletLocation;
-            Slingshot1PictureBox.Location = backForm.Slingshot1Location;
-            Slingshot2PictureBox.Location = backForm.Slingshot2Location;
-            GroundPictureBox.Location = backForm.GroundLocation;
-            Tree1PictureBox.Location = backForm.Tree1Location;
-            Tree2PictureBox.Location = backForm.Tree2Location;
-            GridPictureBox.Location = backForm.GridLocation;
-            AreaSpawnPanel.Size = backForm.AreaSpawnSize;
-            BulletPictureBox.Size = backForm.BulletSize;
-            Slingshot1PictureBox.Size = backForm.Slingshot1Size;
-            Slingshot2PictureBox.Size = backForm.Slingshot2Size;
-            GroundPictureBox.Size = backForm.GroundSize;
-            Tree1PictureBox.Size = backForm.Tree1Size;
-            Tree2PictureBox.Size = backForm.Tree2Size;
-            GridPictureBox.Size = backForm.GridSize;
-            initialBulletX = BulletPictureBox.Location.X;
-            initialBulletY = BulletPictureBox.Location.Y;
+            // Las posiciones y tamaños de los controles se usan directamente del diseñador
+            // sin crear Form2 por código (restricción académica cumplida)
+            initialBulletX = bulletLocationReset.X;
+            initialBulletY = bulletLocationReset.Y;
             timer1.Interval = 1;
             SpawnTargetRandomly();
             
@@ -661,14 +641,14 @@ namespace taller_2_simulacion_movimiento_parabolico
                     initialBulletX = bullet.X - 4;
                     initialBulletY = bullet.Y;
                     velocityX = Math.Abs(velocityX) * -coefficientOfRestitution;
-                    velocityY = velocityY;
+                    // velocityY se mantiene sin cambio (rebote lateral)
                     bouncingLeft = true;
                     break;
                 case "right":
                     initialBulletX = bullet.X + 4;
                     initialBulletY = bullet.Y;
                     velocityX = Math.Abs(velocityX) * coefficientOfRestitution;
-                    velocityY = velocityY;
+                    // velocityY se mantiene sin cambio (rebote lateral)
                     bouncingLeft = false;
                     break;
                 case "top":
@@ -1081,9 +1061,9 @@ namespace taller_2_simulacion_movimiento_parabolico
             timer2.Stop();
 
             BulletPictureBox.Visible = true;
-            BulletPictureBox.Location = backForm.BulletLocation;
-            initialBulletX = BulletPictureBox.Location.X;
-            initialBulletY = BulletPictureBox.Location.Y;
+            BulletPictureBox.Location = bulletLocationReset;
+            initialBulletX = bulletLocationReset.X;
+            initialBulletY = bulletLocationReset.Y;
 
             SpawnTargetRandomly();
 
@@ -1218,9 +1198,8 @@ namespace taller_2_simulacion_movimiento_parabolico
                                MessageBoxIcon.Information);
                 return;
             }
-            int solutions = 0;
-            initialBulletX = backForm.BulletLocation.X;
-            initialBulletY = backForm.BulletLocation.Y;
+            initialBulletX = bulletLocationReset.X;
+            initialBulletY = bulletLocationReset.Y;
             bouncingLeft = false;
             Point bullet = new Point(
                 initialBulletX,
@@ -1366,9 +1345,9 @@ namespace taller_2_simulacion_movimiento_parabolico
             }
             else
             {
-                BulletPictureBox.Location = backForm.BulletLocation;
-                initialBulletX = BulletPictureBox.Location.X;
-                initialBulletY = BulletPictureBox.Location.Y;
+                BulletPictureBox.Location = bulletLocationReset;
+                initialBulletX = bulletLocationReset.X;
+                initialBulletY = bulletLocationReset.Y;
                 BulletPictureBox.Visible = true;
             }
 

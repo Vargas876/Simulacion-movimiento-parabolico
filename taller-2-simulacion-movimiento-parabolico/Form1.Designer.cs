@@ -1,4 +1,4 @@
-﻿namespace taller_2_simulacion_movimiento_parabolico
+namespace taller_2_simulacion_movimiento_parabolico
 {
     partial class Form1
     {
@@ -441,7 +441,8 @@
             // GridPictureBox
             // 
             this.GridPictureBox.BackColor = System.Drawing.Color.Transparent;
-            this.GridPictureBox.Image = ((System.Drawing.Image)(resources.GetObject("GridPictureBox.Image")));
+            // Imagen asignada en Form1() constructor — no en diseñador
+            this.GridPictureBox.Image = null;
             this.GridPictureBox.Location = new System.Drawing.Point(1113, -5);
             this.GridPictureBox.Name = "GridPictureBox";
             this.GridPictureBox.Size = new System.Drawing.Size(73, 642);
@@ -461,7 +462,8 @@
             // BulletPictureBox
             // 
             this.BulletPictureBox.BackColor = System.Drawing.Color.Transparent;
-            this.BulletPictureBox.Image = ((System.Drawing.Image)(resources.GetObject("BulletPictureBox.Image")));
+            // Imagen asignada en Form1() constructor — no en diseñador
+            this.BulletPictureBox.Image = null;
             this.BulletPictureBox.Location = new System.Drawing.Point(116, 466);
             this.BulletPictureBox.Name = "BulletPictureBox";
             this.BulletPictureBox.Size = new System.Drawing.Size(74, 70);
@@ -475,7 +477,8 @@
             // Slingshot1PictureBox
             // 
             this.Slingshot1PictureBox.BackColor = System.Drawing.Color.Transparent;
-            this.Slingshot1PictureBox.Image = ((System.Drawing.Image)(resources.GetObject("Slingshot1PictureBox.Image")));
+            // Imagen asignada en Form1() constructor — no en diseñador
+            this.Slingshot1PictureBox.Image = null;
             this.Slingshot1PictureBox.Location = new System.Drawing.Point(90, 409);
             this.Slingshot1PictureBox.Name = "Slingshot1PictureBox";
             this.Slingshot1PictureBox.Size = new System.Drawing.Size(145, 217);
@@ -486,7 +489,8 @@
             // Tree2PictureBox
             // 
             this.Tree2PictureBox.BackColor = System.Drawing.Color.Transparent;
-            this.Tree2PictureBox.Image = ((System.Drawing.Image)(resources.GetObject("Tree2PictureBox.Image")));
+            // Imagen asignada en Form1() constructor — no en diseñador
+            this.Tree2PictureBox.Image = null;
             this.Tree2PictureBox.Location = new System.Drawing.Point(552, 303);
             this.Tree2PictureBox.Name = "Tree2PictureBox";
             this.Tree2PictureBox.Size = new System.Drawing.Size(166, 306);
@@ -497,7 +501,8 @@
             // Tree1PictureBox
             // 
             this.Tree1PictureBox.BackColor = System.Drawing.Color.Transparent;
-            this.Tree1PictureBox.Image = ((System.Drawing.Image)(resources.GetObject("Tree1PictureBox.Image")));
+            // Imagen asignada en Form1() constructor — no en diseñador
+            this.Tree1PictureBox.Image = null;
             this.Tree1PictureBox.Location = new System.Drawing.Point(424, 466);
             this.Tree1PictureBox.Name = "Tree1PictureBox";
             this.Tree1PictureBox.Size = new System.Drawing.Size(146, 124);
@@ -508,7 +513,8 @@
             // Slingshot2PictureBox
             // 
             this.Slingshot2PictureBox.BackColor = System.Drawing.Color.Transparent;
-            this.Slingshot2PictureBox.Image = ((System.Drawing.Image)(resources.GetObject("Slingshot2PictureBox.Image")));
+            // Imagen asignada en Form1() constructor — no en diseñador
+            this.Slingshot2PictureBox.Image = null;
             this.Slingshot2PictureBox.Location = new System.Drawing.Point(90, 409);
             this.Slingshot2PictureBox.Name = "Slingshot2PictureBox";
             this.Slingshot2PictureBox.Size = new System.Drawing.Size(145, 217);
@@ -543,7 +549,8 @@
             // ExplosionPictureBox
             // 
             this.ExplosionPictureBox.BackColor = System.Drawing.Color.Transparent;
-            this.ExplosionPictureBox.Image = ((System.Drawing.Image)(resources.GetObject("ExplosionPictureBox.Image")));
+            // Imagen asignada en Form1() constructor — no en diseñador
+            this.ExplosionPictureBox.Image = null;
             this.ExplosionPictureBox.Location = new System.Drawing.Point(578, 205);
             this.ExplosionPictureBox.Name = "ExplosionPictureBox";
             this.ExplosionPictureBox.Size = new System.Drawing.Size(100, 50);
@@ -555,7 +562,8 @@
             // TargetPictureBox
             // 
             this.TargetPictureBox.BackColor = System.Drawing.Color.Transparent;
-            this.TargetPictureBox.Image = ((System.Drawing.Image)(resources.GetObject("TargetPictureBox.Image")));
+            // Imagen asignada en Form1() constructor — no en diseñador
+            this.TargetPictureBox.Image = null;
             this.TargetPictureBox.Location = new System.Drawing.Point(563, 114);
             this.TargetPictureBox.Name = "TargetPictureBox";
             this.TargetPictureBox.Size = new System.Drawing.Size(67, 63);
@@ -646,7 +654,8 @@
             // TargetHitPictureBox
             // 
             this.TargetHitPictureBox.BackColor = System.Drawing.Color.Transparent;
-            this.TargetHitPictureBox.Image = ((System.Drawing.Image)(resources.GetObject("TargetHitPictureBox.Image")));
+            // Imagen asignada en Form1() constructor — no en diseñador
+            this.TargetHitPictureBox.Image = null;
             this.TargetHitPictureBox.Location = new System.Drawing.Point(490, 114);
             this.TargetHitPictureBox.Name = "TargetHitPictureBox";
             this.TargetHitPictureBox.Size = new System.Drawing.Size(67, 63);
@@ -770,8 +779,8 @@
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.Name = "Form1";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Simulador Movimiento Parabólico  Charlie";
-            this.TransparencyKey = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(43)))), ((int)(((byte)(43)))));
+            this.Text = "Simulador Movimiento Parabólico";
+            this.TransparencyKey = System.Drawing.Color.Empty; // Sin color de transparencia para evitar agujeros visuales
             this.Load += new System.EventHandler(this.Form1_Load);
             this.Move += new System.EventHandler(this.Form1_Move);
             this.InfoTabControl.ResumeLayout(false);
